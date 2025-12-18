@@ -1,0 +1,38 @@
+.page-title-box {
+  padding-bottom: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  h4 {
+    text-transform: capitalize;
+    font-weight: 500;
+    font-size: 16px !important;
+    color: #616a7a;
+  }
+}
+
+.page-title-box {
+
+  .breadcrumb {
+    list-style-type: none !important;
+    background-color: transparent;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    .breadcrumb-item {
+
+      a {
+        color: #343a40;
+        text-decoration: none;
+        font-weight: 300;
+      }
+
+      &.active {
+        color: #74788d;
+      }
+    }
+  }
+}

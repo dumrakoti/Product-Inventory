@@ -1,0 +1,52 @@
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  .card-title {
+    font-weight: 500;
+    flex-grow: 1;
+    padding-right: 12px;
+  }
+
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.container {
+  padding: 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.filters-section {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.search-field,
+.filter-field {
+  width: 100%;
+}
+
+.content-section {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+}
+
+.products-column {
+  min-height: 400px;
+}
+
+@media (max-width: 768px) {
+
+  .filters-section,
+  .content-section {
+    grid-template-columns: 1fr;
+  }
+}

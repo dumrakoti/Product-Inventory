@@ -1,0 +1,95 @@
+<div class="page-content">
+  <app-page-title [title]="'Inventory'" />
+
+  <div class="row">
+    <!-- <div class="col-12 col-sm-12 col-md-8 col-lg-6">
+      <div class="card">
+        <div class="card-header">
+          <h5 class="card-title mb-0">Products</h5>
+
+          <div class="card-filter">
+            <select class="form-select form-select-sm" aria-label="Category lists">
+              <option value="">Categories</option>
+              <option value="1">One</option>
+              <option value="2">Two</option>
+              <option value="3">Three</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <div class="table-responsive">
+            <table class="table">
+              <thead>
+                <th class="col">S.No.</th>
+                <th class="col">Name</th>
+                <th class="col">Category</th>
+                <th class="col">Price</th>
+              </thead>
+              <tbody>
+                <th scope="row">1</th>
+                <td>Mark</td>
+                <td>Otto</td>
+                <td>123</td>
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <div class="col-12 col-sm-12 col-md-4 col-lg-6">
+
+    </div> -->
+
+    <div class="col-12">
+      <mat-toolbar color="primary">
+        <span>Product Inventory</span>
+        <span class="spacer"></span>
+        <button mat-raised-button (click)="toggleForm()">
+          <mat-icon>add</mat-icon>
+          Add Product
+        </button>
+      </mat-toolbar>
+
+      <div class="container-fluid">
+        <div class="filters-section">
+          <mat-form-field appearance="outline" class="search-field">
+            <mat-label>Search Products</mat-label>
+            <input matInput [(ngModel)]="searchTerm" placeholder="Search by name..." />
+            <mat-icon matPrefix>search</mat-icon>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="filter-field">
+            <mat-label>Filter by Category</mat-label>
+            <mat-select [(ngModel)]="categoryFilter" (ngModelChange)="onCategoryChange($event)">
+              <mat-option value="All">All Categories</mat-option>
+              <mat-option value="Electronics">Electronics</mat-option>
+              <mat-option value="Clothing">Clothing</mat-option>
+              <mat-option value="Accessories">Accessories</mat-option>
+            </mat-select>
+            <mat-icon matPrefix>filter_list</mat-icon>
+          </mat-form-field>
+        </div>
+
+        <div class="content-section">
+          <div class="products-column">
+            <app-product-list [products]="filteredProducts$ | async" [loading]="loading$ | async">
+            </app-product-list>
+          </div>
+
+          @if (showForm) {
+          <div class="form-column">
+            <app-product-form (submitProduct)="onAddProduct($event)" (cancel)="toggleForm()">
+            </app-product-form>
+          </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+</div>
